@@ -74,7 +74,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "apk-v1.0.0-${{ github.run_number }}" \
+          gh release create "apk-v1.0.0-${{ github.run_number }}" --repo muzaib09/tiktok-downloader \
             TikTokDownloader.apk TikTokDownloader.aab assetlinks.json \
             --title "TikTok Downloader APK v1.0.0 (build ${{ github.run_number }})" \
             --notes "Android APK for https://tiktok-downloader-neon-alpha.vercel.app — download TikTokDownloader.apk and install it on your Android phone. Package: com.muzaib09.tiktokdownloader"
