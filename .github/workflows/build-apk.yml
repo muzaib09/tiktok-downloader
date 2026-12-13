@@ -69,6 +69,10 @@ jobs:
           ls -lh
           cp app-release-signed.apk TikTokDownloader.apk
           cp app-release-bundle.aab TikTokDownloader.aab
+          FINGERPRINT=$(keytool -list -v -keystore android.keystore -alias my-key-alias -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" | grep "SHA256:" | head -1 | sed 's/.*SHA256: //' | tr -d '[:space:]')
+          echo "Fingerprint: $FINGERPRINT"
+          printf '[{\n  "relation": ["delegate_permission/common.handle_all_urls"],\n  "target": {\n    "namespace": "android_app",\n    "package_name": "com.muzaib09.tiktokdownloader",\n    "sha256_cert_fingerprints": ["%s"]\n  }\n}]\n' "$FINGERPRINT" > assetlinks.json
+          cat assetlinks.json
 
       - name: Publish GitHub Release with APK
         env:
