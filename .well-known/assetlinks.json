@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.muzaib09.tiktokdownloader",
+    "sha256_cert_fingerprints": ["BD:50:46:E9:44:AD:06:20:D6:CA:4C:3B:94:69:EC:C6:6A:DA:DE:D7:46:E5:7D:40:0C:8D:7F:27:B2:F2:BC:F1"]
+  }
+}]
