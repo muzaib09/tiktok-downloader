@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-java@v4
+        id: java
         with:
           distribution: temurin
           java-version: "17"
@@ -37,7 +38,14 @@ jobs:
       - name: Configure Bubblewrap
         run: |
           mkdir -p ~/.bubblewrap
-          echo "{\"jdkPath\":\"$JAVA_HOME\",\"androidSdkPath\":\"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          JDK_PATH="${{ steps.java.outputs.path }}"
+          SDK_PATH="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "JDK: $JDK_PATH"
+          echo "SDK: $SDK_PATH"
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JDK_PATH" "$SDK_PATH" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+          ls "$SDK_PATH"
+          if [ ! -e "$SDK_PATH/tools" ] && [ ! -e "$SDK_PATH/bin" ]; then ln -sfn "$SDK_PATH/cmdline-tools/latest" "$SDK_PATH/tools" || sudo ln -sfn "$SDK_PATH/cmdline-tools/latest" "$SDK_PATH/tools"; fi
           bubblewrap doctor
 
       - name: Generate signing key
