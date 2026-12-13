@@ -365,3 +365,10 @@ clearBtn.addEventListener("click", function () {
 
 // show saved videos on page load
 renderHistory();
+
+// register service worker so the site can install as an app
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(function () {
+    // service worker not supported, website still works normally
+  });
+}
