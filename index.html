@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TikTok Video Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">♪</div>
+    <h1>TikTok Video Downloader</h1>
+    <p class="subtitle">Paste a TikTok video link and download it without watermark.</p>
+
+    <!-- input section -->
+    <div class="input-box">
+      <input type="text" id="videoLink" placeholder="Paste TikTok video link here...">
+      <button id="pasteBtn">Paste</button>
+    </div>
+
+    <button id="downloadBtn" class="main-btn">Download Video</button>
+
+    <p id="message" class="message"></p>
+
+    <!-- result section -->
+    <div id="result" class="result hidden">
+      <video id="player" controls playsinline></video>
+      <h3 id="videoTitle"></h3>
+      <p id="videoAuthor" class="author"></p>
+
+      <!-- quality section -->
+      <p class="quality-label">Choose quality:</p>
+      <div id="qualityBox" class="quality-box"></div>
+
+      <button id="saveBtn" class="main-btn save-btn">Save Video to Device</button>
+    </div>
+
+    <!-- downloaded videos section -->
+    <div class="history-head">
+      <h2>Downloaded Videos</h2>
+      <button id="clearBtn" class="clear-btn hidden">Clear All</button>
+    </div>
+    <p id="emptyHistory" class="empty-history">No videos downloaded yet. Your downloaded videos will show here.</p>
+    <div id="historyList" class="history-list"></div>
+
+    <p class="note">Works for public videos only. Internet connection required.</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
